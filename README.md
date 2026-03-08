@@ -1,10 +1,6 @@
 # AI-Controlled Infrastructure Manager
 
-## Development Guide & Learning Roadmap
-
----
-
-# Table of Contents
+## Table of Contents
 
 1. Project Overview
 2. System Architecture
