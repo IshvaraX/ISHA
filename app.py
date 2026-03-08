@@ -1,4 +1,6 @@
 from vm_manager import AzureVMManager
+from dotenv import load_dotenv
+
 
 vm_manager = AzureVMManager()
 
@@ -9,3 +11,6 @@ for vm in vm_manager.list_virtual_machines():
     print("Location:", vm.location)
     print("Resource Group:", vm.id.split("/")[4])
     print("----------------------")
+
+vm_manager.start_vm("myResourceGroup", "myVM")
+print(vm_manager.get_vm_status("myResourceGroup", "myVM"))
