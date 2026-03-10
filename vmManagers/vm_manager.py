@@ -16,7 +16,18 @@ class AzureVMManager:
 
     def list_virtual_machines(self):
         vm_list = self.compute_client.virtual_machines.list_all()
-        return vm_list
+        vm_info = {
+            "vm_names":[],
+            "vm_locations":[],
+            "vm_resource_grp":[]
+        }
+        for vm in vm_list:
+            vm_info["vm_names"].append(vm.name)
+            vm_info["vm_locations"].append(vm.location)
+            vm_info["vm_resource_grp"].append(vm.id.split("/")[4])
+
+        return vm_info
+
     
     def get_vm_details(self, resource_group_name, vm_name):
         vm_details = self.compute_client.virtual_machines.get(resource_group_name, vm_name)
